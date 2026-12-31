@@ -1,0 +1,10 @@
+package com.xz1.transferspace;
+import android.bluetooth.*;import android.content.*;import java.io.*;import java.util.*;
+final class BluetoothLink implements Closeable{
+ static final UUID UUID_VALUE=UUID.fromString("69bf92b2-b2c1-4dd4-9b93-27a5f6cde371");
+ final BluetoothAdapter adapter;final byte[] key;final String id,peer;final Inbox inbox;final Runnable changed;volatile boolean running;BluetoothServerSocket server;volatile BluetoothSocket active;
+ BluetoothLink(Context c,byte[] key,String id,String peer,Inbox box,Runnable changed){adapter=((BluetoothManager)c.getSystemService(Context.BLUETOOTH_SERVICE)).getAdapter();this.key=key;this.id=id;this.peer=peer;inbox=box;this.changed=changed;}
+ void start()throws Exception{if(adapter==null||!adapter.isEnabled())throw new IOException("蓝牙未开启");if(peer.isEmpty())throw new IOException("先选择可信设备 ID");server=adapter.listenUsingRfcommWithServiceRecord("TransferSpace",UUID_VALUE);running=true;new Thread(()->{while(running){try(BluetoothSocket socket=server.accept()){active=socket;DataInputStream in=new DataInputStream(socket.getInputStream());long size=in.readLong();if(size<60||size>Envelope.MAX_WIRE||!running)throw new IOException("invalid size");boolean added=inbox.receive(new Lan.Limited(in,size),key,id,peer,null);socket.getOutputStream().write(added?1:2);socket.getOutputStream().flush();if(added)changed.run();}catch(Exception ignored){}finally{active=null;}}},"transfer-bluetooth").start();}
+ static void send(BluetoothDevice dev,File file)throws Exception{try(BluetoothSocket s=dev.createRfcommSocketToServiceRecord(UUID_VALUE)){s.connect();DataOutputStream out=new DataOutputStream(new BufferedOutputStream(s.getOutputStream()));out.writeLong(file.length());try(InputStream in=new FileInputStream(file)){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)out.write(b,0,n);}out.flush();int ack=s.getInputStream().read();if(ack!=1&&ack!=2)throw new IOException("接收端未确认");}}
+ public void close(){running=false;try{if(server!=null)server.close();if(active!=null)active.close();}catch(Exception ignored){}}
+}
