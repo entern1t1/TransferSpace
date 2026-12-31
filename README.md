@@ -1,8 +1,12 @@
 # 传间 TransferSpace
 
-为 Sony Xperia XZ1 等老款 Android、小屏手机和 Windows 制作的轻量互传工具。手机和电脑、手机和手机之间，可以发送消息、照片、文档、软件 APK 或其他本地文件。没有默认公共中转服务器，也不要求注册账户。
+轻量的跨设备消息与文件互传工具。手机和电脑、手机和手机之间可发送消息、照片、文档、软件 APK 或其他本地文件。配对校验、AES-256-GCM 加密传输，接收内容不会自动打开或安装。没有默认公共中转服务器，也不要求注册账户。界面兼顾小屏设备。
 
-[下载最新版](https://github.com/entern1t1/TransferSpace/releases/latest) · [问题反馈](https://github.com/entern1t1/TransferSpace/issues) · [协议说明](PROTOCOL.md)
+[Android 最新版](https://github.com/entern1t1/TransferSpace/releases/latest) · [Windows 1.0.0 下载](https://github.com/entern1t1/TransferSpace/releases/download/v1.0.0/TransferSpace-Windows-1.0.0.exe) · [问题反馈](https://github.com/entern1t1/TransferSpace/issues) · [协议说明](PROTOCOL.md)
+
+## 更新
+
+Android 1.0.1 起在应用前台异步检查 GitHub 稳定发布，有新版本时显示版本和发布说明，可选择下载、稍后提醒或忽略此版。设置 → 关于 → 检查更新也可手动触发。不会在后台自动下载或安装；断网不影响使用。首次需要手动安装 1.0.1；Windows 当前仍为 1.0.0。
 
 ## 三种连接方式
 
@@ -46,6 +50,12 @@ Windows：
 - 连接设置的秘密使用 Android Keystore 或 Windows DPAPI 加密保存。应用内收到的明文消息、待另存文件和本地历史并非端侧加密保险箱。配对密钥在剪贴板/界面中按用户操作显示和复制。
 - 接收按需启动，前台应用关闭后不保证后台监听；没有公共中继、自动端口转发、自动执行、广告或强制账号登录。用户可在操作系统管理网络和蓝牙权限。
 - 分块校验、固定上限、安全文件名、拒绝同名覆盖，避免在确认前把不完整文件写到用户选定位置。Windows 本地待处理收件箱有数量和容量限制；Android 的系统文件选择器授权和具体蓝牙权限随系统版本变化。
+
+## 1.0.1 验证
+
+Android 模拟器以相同签名覆盖安装，保留已有可信设备；320dp、115% 字号实际设置页面显示新版说明及检查更新入口。16 项真实 Android 合成发布 JSON 检查通过，包括语义版本、新/旧/相同版本、草稿/预发布、错误 URL、发布页回退、无效 JSON。更新检查未更改传输协议。实际上线后的下一次新版弹窗仍需真实设备验证。
+
+![Android 1.0.1 关于](docs/android-about-1.0.1-320dp.png)
 
 ## 首次发布的实际验证
 
