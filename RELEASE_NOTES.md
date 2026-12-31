@@ -10,9 +10,9 @@
 
 ### 验证情况
 
-Windows 60 项加密与协议检查、19 项实际 GUI/TCP 检查、13 项隔离 HTTPS WebDAV 检查通过。Android 11 模拟器实测配对、同签名升级保留、收件箱、Windows→Android 文本与 262400 字节多块文件（系统选择器另存后哈希一致）、Android→Windows 文本及已安装的自建清间 APK。双向通过隔离 ADB 转发测试。
+Windows 60 项加密与协议检查、19 项实际 GUI/TCP 检查、13 项隔离 HTTPS WebDAV 检查通过。Android 11 模拟器实测配对、同签名升级保留、收件箱、Windows→Android 文本与 262400 字节多块文件（系统选择器另存后哈希一致）、Android→Windows 文本及已安装的自建清间 APK。双向通过隔离 ADB 转发测试。补充验证：同一已发布 APK 处理系统 ACTION_SEND 授权的 content:// URI，任意 262400 字节文件经真实 UI 和 LAN 发送到 Windows 可信对端，接收 SHA256 一致。320dp、115% 字体、深色界面实测通过。
 
-实体 XZ1、真实 Wi-Fi/热点和蓝牙、真实云盘、Android WebDAV 联机和 APK 安装尚未验证；Android 任意文件发送的系统选择器打开成功，但模拟器未完成选择。拆分 APK 应用仅可发送 base APK，不能保证安装完整。
+实体 XZ1、真实 Wi-Fi/热点和蓝牙、真实云盘、Android WebDAV 联机和 APK 安装尚未验证；Android 任意文件发送的系统选择器打开成功，但模拟器未完成选择；系统分享任意文件与接收后 SAF 另存已实测。Android HTTPS 未单独联机验证，未关闭证书校验或修改信任库。拆分 APK 应用仅可发送 base APK，不能保证安装完整。
 
 ### 下载
 

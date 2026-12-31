@@ -50,8 +50,8 @@ Windows：
 ## 首次发布的实际验证
 
 - Windows：60 项加密和边界检查，19 项实际 WinForms / TCP 检查，13 项隔离真实 HTTPS WebDAV 检查。测试服务器验证了条件上传、不串接收者、去重、坏包拒绝与错误登录。
-- Android 11 模拟器：实际安装、配对、覆盖安装保留设置、接收与收件箱；Windows→Android 文本与 262400 字节多块文件实际接收，系统文件选择器另存后 SHA256 一致；Android→Windows 文本和自建应用 APK 实际发送成功。双向使用本机 ADB 转发进行隔离联调，不代表已实测物理 Wi-Fi 或热点。
-- Android WebDAV 已实现，但首次发布未做 Android 端的真实 HTTPS 模拟联机或真实云盘测试；Windows 已完成隔离云端测试。Android 任意文件发送的系统选择器在模拟器中打开成功，但该选择器行操作未完成；应用 APK 发送已实测。Android 安装 APK、实体 XZ1、真实 Wi-Fi/热点、真实蓝牙设备与真实 Koofr 尚未验证。
+- Android 11 模拟器：实际安装、配对、覆盖安装保留设置、接收与收件箱；Windows→Android 文本与 262400 字节多块文件实际接收，系统文件选择器另存后 SHA256 一致；Android→Windows 文本和自建应用 APK 实际发送成功。补充验证系统 ACTION_SEND 已授权 content:// URI 的 262400 字节任意文件，通过真实发送界面和隔离 LAN 到 Windows 可信对端，接收 SHA256 一致。双向使用本机 ADB 转发进行隔离联调，不代表已实测物理 Wi-Fi 或热点。320dp、115% 字体、深色模式的设备与设置页面通过实际屏幕检查。
+- Android WebDAV 已实现，但首次发布未做 Android 端的真实 HTTPS 模拟联机或真实云盘测试；Windows 已完成隔离云端测试。Android 任意文件发送的系统选择器在模拟器中打开成功，但该选择器行操作未完成；系统分享 ACTION_SEND 的任意文件、应用 APK 发送、接收后的系统选择器另存均已实测。Android 安装 APK、实体 XZ1、真实 Wi-Fi/热点、真实蓝牙设备与真实 Koofr 尚未验证。
 
 ## 编译与源码
 
