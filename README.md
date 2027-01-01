@@ -2,11 +2,13 @@
 
 轻量的跨设备消息与文件互传工具。手机和电脑、手机和手机之间可发送消息、照片、文档、软件 APK 或其他本地文件。配对校验、AES-256-GCM 加密传输，接收内容不会自动打开或安装。没有默认公共中转服务器，也不要求注册账户。界面兼顾小屏设备。
 
-[Android 最新版](https://github.com/entern1t1/TransferSpace/releases/latest) · [Windows 1.0.0 下载](https://github.com/entern1t1/TransferSpace/releases/download/v1.0.0/TransferSpace-Windows-1.0.0.exe) · [问题反馈](https://github.com/entern1t1/TransferSpace/issues) · [协议说明](PROTOCOL.md)
+[Android 1.0.3 最新版](https://github.com/entern1t1/TransferSpace/releases/latest) · [Windows 1.0.0 下载](https://github.com/entern1t1/TransferSpace/releases/download/v1.0.0/TransferSpace-Windows-1.0.0.exe) · [问题反馈](https://github.com/entern1t1/TransferSpace/issues) · [协议说明](PROTOCOL.md)
 
 ## 更新
 
-Android 1.0.1 起在应用前台异步检查 GitHub 稳定发布，有新版本时显示版本和发布说明，可选择下载、稍后提醒或忽略此版。设置页顶部的「检查更新」也可手动触发（1.0.2 起无需下滑查找）。不会在后台自动下载或安装；断网不影响使用。首次需要手动安装 1.0.1；Windows 当前仍为 1.0.0。
+**1.0.3 更新检查修复：** 匿名 API 限流或暂时失败时，自动使用本项目 GitHub 官方稳定发布页作为备用来源；不要求登录、没有第三方代理，不改变原有隐私和下载确认流程。两个来源均不可访问时，可以直接打开官方发布页查看。
+
+Android 1.0.1 起在应用前台异步检查 GitHub 稳定发布，有新版本时显示版本和发布说明，可选择下载、稍后提醒或忽略此版。设置页顶部的「检查更新」也可手动触发（1.0.2 起无需下滑查找）。不会在后台自动下载或安装；断网不影响使用。旧版需手动覆盖安装一次最新版本；Windows 当前仍为 1.0.0。
 
 ## 三种连接方式
 
